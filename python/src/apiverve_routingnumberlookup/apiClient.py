@@ -24,7 +24,7 @@ class ValidationError(RoutinglookupAPIClientError):
 class RoutinglookupAPIClient:
     # Validation rules for parameters (generated from schema)
     VALIDATION_RULES = {
-        "routing": {"type": "string", "required": True, "minLength": 9, "maxLength": 9}
+        "routing": {"type": "string", "required": True, "minLength": 9, "maxLength": 13}
     }
 
     # Format validation patterns
