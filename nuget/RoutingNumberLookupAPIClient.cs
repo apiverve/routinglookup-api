@@ -67,7 +67,7 @@ namespace APIVerve.API.RoutingNumberLookup
         /// <summary>Validation rules for parameters</summary>
         private static readonly Dictionary<string, ValidationRule> _validationRules = new Dictionary<string, ValidationRule>
         {
-            { "routing", new ValidationRule { Type = "string", Required = true, MinLength = 9, MaxLength = 9 } }
+            { "routing", new ValidationRule { Type = "string", Required = true, MinLength = 9, MaxLength = 13 } }
         };
 
         /// <summary>Format validation patterns</summary>

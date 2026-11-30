@@ -11,7 +11,7 @@ namespace APIVerve.API.RoutingNumberLookup
     public class RoutingNumberLookupQueryOptions
     {
         /// <summary>
-        /// The routing number to lookup information about
+        /// The routing number to lookup information about. Dashes, dots and spaces are ignored (021-000-021)
         /// </summary>
         [JsonProperty("routing")]
         public string Routing { get; set; }
