@@ -34,7 +34,7 @@ class Client
      * Validation rules for parameters
      */
     private const VALIDATION_RULES = [
-        'routing' => ['type' => 'string', 'required' => true, 'minLength' => 9, 'maxLength' => 9]
+        'routing' => ['type' => 'string', 'required' => true, 'minLength' => 9, 'maxLength' => 13]
     ];
 
     /**
