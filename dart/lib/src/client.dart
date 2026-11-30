@@ -49,7 +49,7 @@ final _formatPatterns = {
 /// For more information, visit: https://apiverve.com/marketplace/routinglookup?utm_source=dart&utm_medium=referral&utm_content=readme
 ///
 /// Parameters:
-/// * [routing] (required) - The routing number to lookup information about [minLength: 9, maxLength: 9]
+/// * [routing] (required) - The routing number to lookup information about. Dashes, dots and spaces are ignored (021-000-021) [minLength: 9, maxLength: 13]
 class RoutinglookupClient {
   final String apiKey;
   final String baseUrl;
@@ -57,7 +57,7 @@ class RoutinglookupClient {
 
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
-    'routing': ValidationRule(type: 'string', required: true, minLength: 9, maxLength: 9),
+    'routing': ValidationRule(type: 'string', required: true, minLength: 9, maxLength: 13),
   };
 
   RoutinglookupClient(this.apiKey, {
