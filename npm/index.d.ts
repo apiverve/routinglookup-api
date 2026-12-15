@@ -47,6 +47,24 @@ declare module '@apiverve/routinglookup' {
       routingType:                  null | string;
       isValidChecksum:              boolean | null;
       routingAnalysis:              RoutingAnalysis;
+      achParticipant:               boolean | null;
+      fedwireParticipant:           boolean | null;
+      ach:                          Ach;
+      fedwire:                      Fedwire;
+      swiftCodes:                   (null | string)[];
+  }
+  
+  interface Ach {
+      servicingFrbNumber: null | string;
+      servicingFedOffice: null | string;
+      recordTypeCode:     null | string;
+      changeDate:         Date | null;
+  }
+  
+  interface Fedwire {
+      telegraphicName:             null | string;
+      fundsTransferEligible:       boolean | null;
+      bookEntrySecuritiesEligible: boolean | null;
   }
   
   interface RoutingAnalysis {
