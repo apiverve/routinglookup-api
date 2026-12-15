@@ -97,6 +97,48 @@ namespace APIVerve.API.RoutingNumberLookup
 
         [JsonProperty("routing_analysis")]
         public RoutingAnalysis RoutingAnalysis { get; set; }
+
+        [JsonProperty("ach_participant")]
+        public bool? AchParticipant { get; set; }
+
+        [JsonProperty("fedwire_participant")]
+        public bool? FedwireParticipant { get; set; }
+
+        [JsonProperty("ach")]
+        public Ach Ach { get; set; }
+
+        [JsonProperty("fedwire")]
+        public Fedwire Fedwire { get; set; }
+
+        [JsonProperty("swift_codes")]
+        public string[] SwiftCodes { get; set; }
+    }
+
+    public partial class Ach
+    {
+        [JsonProperty("servicing_frb_number")]
+        public long? ServicingFrbNumber { get; set; }
+
+        [JsonProperty("servicing_fed_office")]
+        public string ServicingFedOffice { get; set; }
+
+        [JsonProperty("record_type_code")]
+        public long? RecordTypeCode { get; set; }
+
+        [JsonProperty("change_date")]
+        public DateTimeOffset? ChangeDate { get; set; }
+    }
+
+    public partial class Fedwire
+    {
+        [JsonProperty("telegraphic_name")]
+        public string TelegraphicName { get; set; }
+
+        [JsonProperty("funds_transfer_eligible")]
+        public bool? FundsTransferEligible { get; set; }
+
+        [JsonProperty("book_entry_securities_eligible")]
+        public bool? BookEntrySecuritiesEligible { get; set; }
     }
 
     public partial class RoutingAnalysis
