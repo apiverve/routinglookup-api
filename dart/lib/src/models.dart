@@ -78,6 +78,11 @@ class RoutinglookupData {
   String? routingType;
   bool? isValidChecksum;
   RoutinglookupDataRoutingAnalysis? routingAnalysis;
+  bool? achParticipant;
+  bool? fedwireParticipant;
+  RoutinglookupDataAch? ach;
+  RoutinglookupDataFedwire? fedwire;
+  List<String>? swiftCodes;
 
   RoutinglookupData({
     this.routingNumber,
@@ -102,6 +107,11 @@ class RoutinglookupData {
     this.routingType,
     this.isValidChecksum,
     this.routingAnalysis,
+    this.achParticipant,
+    this.fedwireParticipant,
+    this.ach,
+    this.fedwire,
+    this.swiftCodes,
   });
 
   factory RoutinglookupData.fromJson(Map<String, dynamic> json) => RoutinglookupData(
@@ -127,6 +137,11 @@ class RoutinglookupData {
       routingType: json['routing_type'],
       isValidChecksum: json['is_valid_checksum'],
       routingAnalysis: json['routing_analysis'] != null ? RoutinglookupDataRoutingAnalysis.fromJson(json['routing_analysis']) : null,
+      achParticipant: json['ach_participant'],
+      fedwireParticipant: json['fedwire_participant'],
+      ach: json['ach'] != null ? RoutinglookupDataAch.fromJson(json['ach']) : null,
+      fedwire: json['fedwire'] != null ? RoutinglookupDataFedwire.fromJson(json['fedwire']) : null,
+      swiftCodes: (json['swift_codes'] as List?)?.cast<String>(),
     );
 }
 
@@ -151,6 +166,45 @@ class RoutinglookupDataRoutingAnalysis {
       isFederalReserveBank: json['is_federal_reserve_bank'],
       isActive: json['is_active'],
       replacedBy: json['replaced_by'],
+    );
+}
+
+class RoutinglookupDataAch {
+  String? servicingFrbNumber;
+  String? servicingFedOffice;
+  String? recordTypeCode;
+  String? changeDate;
+
+  RoutinglookupDataAch({
+    this.servicingFrbNumber,
+    this.servicingFedOffice,
+    this.recordTypeCode,
+    this.changeDate,
+  });
+
+  factory RoutinglookupDataAch.fromJson(Map<String, dynamic> json) => RoutinglookupDataAch(
+      servicingFrbNumber: json['servicing_frb_number'],
+      servicingFedOffice: json['servicing_fed_office'],
+      recordTypeCode: json['record_type_code'],
+      changeDate: json['change_date'],
+    );
+}
+
+class RoutinglookupDataFedwire {
+  String? telegraphicName;
+  bool? fundsTransferEligible;
+  bool? bookEntrySecuritiesEligible;
+
+  RoutinglookupDataFedwire({
+    this.telegraphicName,
+    this.fundsTransferEligible,
+    this.bookEntrySecuritiesEligible,
+  });
+
+  factory RoutinglookupDataFedwire.fromJson(Map<String, dynamic> json) => RoutinglookupDataFedwire(
+      telegraphicName: json['telegraphic_name'],
+      fundsTransferEligible: json['funds_transfer_eligible'],
+      bookEntrySecuritiesEligible: json['book_entry_securities_eligible'],
     );
 }
 
