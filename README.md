@@ -253,7 +253,63 @@ A real response from the Routing Number Lookup API:
       "is_federal_reserve_bank": false,
       "is_active": true,
       "replaced_by": null
-    }
+    },
+    "ach_participant": true,
+    "fedwire_participant": true,
+    "ach": {
+      "servicing_frb_number": "121000374",
+      "servicing_fed_office": "Federal Reserve Bank of San Francisco",
+      "record_type_code": "1",
+      "change_date": "2010-10-13"
+    },
+    "fedwire": {
+      "telegraphic_name": "BK AM SF",
+      "funds_transfer_eligible": true,
+      "book_entry_securities_eligible": false
+    },
+    "swift_codes": [
+      "BOFAUS3DAU2",
+      "BOFAUS3DAUS",
+      "BOFAUS3DCCD",
+      "BOFAUS3DCRD",
+      "BOFAUS3DEQN",
+      "BOFAUS3DFPS",
+      "BOFAUS3DHK2",
+      "BOFAUS3DHKG",
+      "BOFAUS3DIND",
+      "BOFAUS3DJAP",
+      "BOFAUS3DKOR",
+      "BOFAUS3DSG2",
+      "BOFAUS3DSG3",
+      "BOFAUS3DSG4",
+      "BOFAUS3DSHA",
+      "BOFAUS3DSIG",
+      "BOFAUS3DTAI",
+      "BOFAUS3DTSY",
+      "BOFAUS3M",
+      "BOFAUS3N",
+      "BOFAUS3NINQ",
+      "BOFAUS3NLMA",
+      "BOFAUS3NLTS",
+      "BOFAUS3NTRS",
+      "BOFAUS6H",
+      "BOFAUS6N",
+      "BOFAUS6NCAN",
+      "BOFAUS6NGFX",
+      "BOFAUS6NLON",
+      "BOFAUS6S",
+      "BOFAUS6SBND",
+      "BOFAUS6SFCD",
+      "BOFAUS6SGCI",
+      "BOFAUS6SGDS",
+      "BOFAUS6SIGC",
+      "BOFAUS6SINQ",
+      "BOFAUS6SIPB",
+      "BOFAUS6SMET",
+      "BOFAUS6SSFX",
+      "BOFAUSV1",
+      "BOFAUSV1UST"
+    ]
   }
 }
 ```
